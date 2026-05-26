@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/* Tailwind v4 requires explicit class-based dark variant when using next-themes */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    .dark {
+        color-scheme: dark;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Smooth theme transitions - backgrounds and borders fade, text snaps (no colour flicker) */
+    *, *::before, *::after {
+        transition-property: background-color, border-color, box-shadow;
+        transition-duration: 300ms;
+        transition-timing-function: ease;
+    }
+
+    body {
+        @apply bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100;
+        font-family: var(--font-sans, system-ui, sans-serif);
+    }
+}
+
+@layer utilities {
+    .font-mono {
+        font-family: var(--font-mono);
+    }
+}
