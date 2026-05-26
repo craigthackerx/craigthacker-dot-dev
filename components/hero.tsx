@@ -41,7 +41,7 @@ export function Hero() {
                                 href={siteConfig.libredevops}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 text-sm font-medium hover:border-green-700 hover:text-green-700 dark:hover:border-green-300 dark:hover:text-green-300 transition-colors"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-violet-500/30 bg-violet-500/10 text-violet-600 dark:text-violet-400 text-sm font-medium hover:bg-violet-500/20 hover:border-violet-500 transition-colors"
                             >
                                 Libre DevOps
                             </a>

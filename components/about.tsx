@@ -8,21 +8,27 @@ export function About() {
                 </h3>
                 <div className="space-y-4 text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
                     <p>
-                        At the core I&apos;m a DevOps and platform engineer - the kind that&apos;s worked across cloud infrastructure,
-                        CI/CD pipelines, data platforms, and engineering leadership before landing where I am now.
-                        That breadth tends to be useful: I understand enough of the full picture to make decisions
-                        that don&apos;t just solve today&apos;s problem and create tomorrow&apos;s.
+                        I studied computer networking at university and followed it with a postgrad in information
+                        security - in hindsight, a fairly direct route to where I&apos;ve ended up. The career since has
+                        moved through DevOps and platform engineering, into data platforms and MLOps, and now into
+                        security engineering, each layer building on the one before rather than replacing it.
                     </p>
                     <p>
-                        Currently I&apos;m leading on Microsoft Defender and cloud security engineering - CSPM, endpoint,
-                        and the automation that keeps environments compliant at scale. Azure is home territory throughout
-                        all of it, though the platform and IaC work never really stops running alongside.
+                        At the core I&apos;m a software engineer who specialises in platform and cloud - the kind that writes
+                        the code, builds the pipelines, and owns the infrastructure underneath. Azure is my primary
+                        environment, with AWS and hybrid setups alongside it. I&apos;ve worked across platform engineering,
+                        CI/CD, data platforms, AKS and EKS, and engineering leadership before landing where I am now.
+                    </p>
+                    <p>
+                        Currently I&apos;m leading on Microsoft Defender and cloud security engineering - CSPM, endpoint
+                        protection, and SIEM integration. The automation that keeps environments compliant and
+                        observable at scale is just platform engineering applied to security, and that suits me well.
                         You can&apos;t do security well on a platform you don&apos;t understand end to end.
                     </p>
                     <p>
-                        Outside work I&apos;m usually in Terraform or writing Go, and lately trying to get properly good at
-                        C# and Next.js rather than just functional. MLOps keeps pulling me back in too - it sits
-                        at an interesting intersection of the things I&apos;ve worked on and I haven&apos;t finished poking at it yet.
+                        I work mainly in Python, PowerShell, and Bash day-to-day, and I&apos;m actively learning Go,
+                        C#, and TypeScript - this site is part of that, built with Next.js. MLOps sits at an
+                        interesting intersection of most of the things I&apos;ve worked on and I keep coming back to it.
                     </p>
                 </div>
             </div>
