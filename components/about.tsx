@@ -32,7 +32,7 @@ export function About() {
                         >
                             Libre DevOps
                         </a>
-                        : Terraform modules for Azure, a read-only CLI for Microsoft security and cloud, and the
+                        : Terraform modules for Azure, a CLI for Microsoft security and cloud, and the
                         standards they are built to. MLOps sits at an interesting intersection of most of the things
                         I&apos;ve worked on and I keep coming back to it.
                     </p>
