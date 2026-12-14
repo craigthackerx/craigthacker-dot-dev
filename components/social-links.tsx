@@ -46,7 +46,7 @@ export function SocialLinks({ className = '' }: { className?: string }) {
                     href={link.mailto ? `mailto:${link.href}` : link.href}
                     {...(!link.mailto && { target: '_blank', rel: 'noopener noreferrer' })}
                     aria-label={link.label}
-                    className="p-2 rounded-md text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                    className="p-2 rounded-md text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
                 >
                     {iconMap[link.icon]}
                 </a>
