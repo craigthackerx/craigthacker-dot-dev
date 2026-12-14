@@ -5,6 +5,13 @@
 
 @theme {
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --animate-blink: blink 1.06s steps(1) infinite;
+
+    @keyframes blink {
+        50% {
+            opacity: 0;
+        }
+    }
 }
 
 @layer base {
@@ -18,6 +25,13 @@
 
     html {
         scroll-behavior: smooth;
+        /* Keep the page from shifting sideways when the meme viewer hides the scrollbar */
+        scrollbar-gutter: stable;
+    }
+
+    /* The page behind the meme viewer stays put while it is open */
+    html:has(dialog[open]) {
+        overflow: hidden;
     }
 
     /* Smooth theme transitions - scoped to structural elements only to avoid
@@ -31,6 +45,27 @@
     body {
         @apply bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100;
         font-family: var(--font-sans, system-ui, sans-serif);
+    }
+
+    /* On paper nothing scrolls into view, so nothing waits to fade in */
+    @media print {
+        [data-fade] {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+        }
+    }
+
+    /* People who ask for less motion get none: no smooth scrolling, no theme fade. The terminal
+       and the scroll fade-ins check the same setting in their own code. */
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        html, body, header, main, footer, section, nav, aside, article {
+            transition-duration: 0s;
+        }
     }
 }
 

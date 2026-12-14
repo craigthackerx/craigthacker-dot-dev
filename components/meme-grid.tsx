@@ -1,105 +1,120 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, useEffect, useCallback } from 'react';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useRef, useState } from 'react';
+import type { KeyboardEvent, MouseEvent } from 'react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { memes } from '@/lib/memes';
 
-const memes = Array.from({ length: 16 }, (_, i) => `/memes/meme${i + 1}.jpg`);
+const controlClass =
+    'p-2 rounded-full bg-neutral-900/80 text-neutral-100 hover:bg-neutral-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300';
 
 export function MemeGrid() {
+    // The viewer is a native modal dialog: the browser keeps focus inside it, closes it on
+    // Escape, and puts focus back on the thumbnail that opened it.
+    const viewer = useRef<HTMLDialogElement>(null);
     const [selected, setSelected] = useState<number | null>(null);
 
-    const prev = useCallback(() => {
-        setSelected((s) => (s === null ? null : (s - 1 + memes.length) % memes.length));
-    }, []);
+    const open = (index: number) => {
+        setSelected(index);
+        viewer.current?.showModal();
+    };
 
-    const next = useCallback(() => {
-        setSelected((s) => (s === null ? null : (s + 1) % memes.length));
-    }, []);
+    const close = () => viewer.current?.close();
 
-    const close = useCallback(() => setSelected(null), []);
+    const step = (by: number) => {
+        setSelected((s) => (s === null ? null : (s + by + memes.length) % memes.length));
+    };
 
-    useEffect(() => {
-        if (selected === null) return;
-        const handler = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') close();
-            if (e.key === 'ArrowLeft') prev();
-            if (e.key === 'ArrowRight') next();
-        };
-        window.addEventListener('keydown', handler);
-        return () => window.removeEventListener('keydown', handler);
-    }, [selected, close, prev, next]);
+    const onKeyDown = (e: KeyboardEvent<HTMLDialogElement>) => {
+        if (e.key === 'ArrowLeft') step(-1);
+        if (e.key === 'ArrowRight') step(1);
+    };
+
+    // A click on the dimmed area around the picture, not on the picture or a button
+    const onBackdropClick = (e: MouseEvent<HTMLDialogElement>) => {
+        if (e.target === e.currentTarget) close();
+    };
+
+    const meme = selected === null ? null : memes[selected];
 
     return (
         <>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                {memes.map((src, i) => (
-                    <button
-                        key={src}
-                        type="button"
-                        onClick={() => setSelected(i)}
-                        className="relative aspect-square rounded-lg overflow-hidden bg-neutral-100 dark:bg-neutral-800 hover:ring-2 hover:ring-green-700 dark:hover:ring-green-300 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700 dark:focus-visible:ring-green-300"
-                    >
-                        <Image
-                            src={src}
-                            alt={`Meme ${i + 1}`}
-                            fill
-                            sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
-                            className="object-cover"
-                        />
-                    </button>
+            <ul className="columns-2 sm:columns-3 md:columns-4 gap-3">
+                {memes.map((item, i) => (
+                    <li key={item.src} className="mb-3 break-inside-avoid">
+                        <button
+                            type="button"
+                            onClick={() => open(i)}
+                            className="block w-full rounded-lg overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-800 hover:ring-2 hover:ring-green-700 dark:hover:ring-green-300 transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700 dark:focus-visible:ring-green-300"
+                        >
+                            <Image
+                                src={item.thumb}
+                                alt={item.alt}
+                                width={item.width}
+                                height={item.height}
+                                sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 220px"
+                                loading="eager"
+                                className="w-full h-auto"
+                            />
+                        </button>
+                    </li>
                 ))}
-            </div>
+            </ul>
 
-            {selected !== null && (
-                <div
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+            <dialog
+                ref={viewer}
+                aria-label="Meme viewer"
+                onClose={() => setSelected(null)}
+                onClick={onBackdropClick}
+                onKeyDown={onKeyDown}
+                className="fixed inset-0 size-full max-w-none max-h-none m-0 p-0 bg-transparent backdrop:bg-black/80 backdrop:backdrop-blur-sm open:flex items-center justify-center"
+            >
+                <button
+                    type="button"
                     onClick={close}
+                    aria-label="Close"
+                    className={`absolute top-4 right-4 ${controlClass}`}
                 >
-                    <button
-                        type="button"
-                        onClick={close}
-                        aria-label="Close"
-                        className="absolute top-4 right-4 p-2 rounded-full bg-neutral-900/80 text-neutral-100 hover:bg-neutral-700 transition-colors"
-                    >
-                        <X size={20} />
-                    </button>
+                    <X size={20} />
+                </button>
 
-                    <button
-                        type="button"
-                        onClick={(e) => { e.stopPropagation(); prev(); }}
-                        aria-label="Previous"
-                        className="absolute left-4 p-2 rounded-full bg-neutral-900/80 text-neutral-100 hover:bg-neutral-700 transition-colors"
-                    >
-                        <ChevronLeft size={24} />
-                    </button>
+                <button
+                    type="button"
+                    onClick={() => step(-1)}
+                    aria-label="Previous meme"
+                    className={`absolute left-2 sm:left-4 ${controlClass}`}
+                >
+                    <ChevronLeft size={24} />
+                </button>
 
-                    <div
-                        className="relative max-w-2xl max-h-[80vh] w-full mx-16"
-                        onClick={(e) => e.stopPropagation()}
-                    >
+                {meme && (
+                    // Read out again, picture and count, each time the meme changes
+                    <figure aria-live="polite" aria-atomic="true" className="mx-14 sm:mx-20">
+                        {/* The full image is only fetched once the viewer shows it */}
                         <Image
-                            src={memes[selected]}
-                            alt={`Meme ${selected + 1}`}
-                            width={800}
-                            height={800}
-                            className="object-contain w-full h-full max-h-[80vh] rounded-lg"
+                            key={meme.src}
+                            src={meme.src}
+                            alt={meme.alt}
+                            width={meme.width}
+                            height={meme.height}
+                            className="w-auto h-auto max-w-full max-h-[80dvh] rounded-lg"
                         />
-                        <p className="text-center text-neutral-400 text-xs mt-2">
-                            {selected + 1} / {memes.length}
-                        </p>
-                    </div>
+                        <figcaption className="text-center text-neutral-300 text-xs mt-2">
+                            {(selected ?? 0) + 1} / {memes.length}
+                        </figcaption>
+                    </figure>
+                )}
 
-                    <button
-                        type="button"
-                        onClick={(e) => { e.stopPropagation(); next(); }}
-                        aria-label="Next"
-                        className="absolute right-4 p-2 rounded-full bg-neutral-900/80 text-neutral-100 hover:bg-neutral-700 transition-colors"
-                    >
-                        <ChevronRight size={24} />
-                    </button>
-                </div>
-            )}
+                <button
+                    type="button"
+                    onClick={() => step(1)}
+                    aria-label="Next meme"
+                    className={`absolute right-2 sm:right-4 ${controlClass}`}
+                >
+                    <ChevronRight size={24} />
+                </button>
+            </dialog>
         </>
     );
 }

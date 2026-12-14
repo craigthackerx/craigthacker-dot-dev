@@ -19,7 +19,7 @@ export function Hero() {
                         </p>
                         <p className="text-base md:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed mb-10">
                             I design and ship cloud platforms that engineering teams can actually rely on -
-                            secure by default, automated end-to-end, and built for regulated environments at scale.
+                            secure by default, automated end to end, and built for regulated environments at scale.
                             Azure is home territory; everything else is fair game.
                         </p>
                         <div className="flex flex-wrap gap-3">
