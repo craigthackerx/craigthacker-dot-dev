@@ -31,7 +31,7 @@ export const projects: Project[] = [
     },
     {
         name: 'ldo',
-        figure: '0.13.1 on PyPI',
+        figure: '0.15.0 on PyPI',
         summary:
             'A fast, read-only CLI and Python library for Entra ID, Defender XDR, Sentinel, Intune, Azure and PIM. It signs in as you.',
         install: 'pip install libre-devops-helpers',
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     },
     {
         name: 'LibreDevOpsHelpers',
-        figure: '3.4.1 on the PowerShell Gallery',
+        figure: '3.6.0 on the PowerShell Gallery',
         summary:
             'PowerShell helpers for Azure, Terraform, Microsoft Graph and DevOps tooling, published as one Ldo-prefixed module.',
         install: 'Install-Module LibreDevOpsHelpers',
