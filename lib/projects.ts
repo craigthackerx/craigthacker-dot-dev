@@ -31,7 +31,7 @@ export const projects: Project[] = [
     },
     {
         name: 'ldo',
-        figure: '0.15.0 on PyPI',
+        figure: '0.18.0 on PyPI',
         summary:
             'A fast CLI and Python library for Entra ID, Defender XDR, Sentinel, Intune, Azure and PIM. It signs in as you, and reads unless given --write.',
         install: 'pip install libre-devops-helpers',
