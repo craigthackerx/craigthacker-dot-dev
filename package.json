@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "NODE_OPTIONS=--max-old-space-size=4096 next dev",
-    "build": "next build",
+    "build": "node scripts/fetch-figures.mjs && next build",
     "lint": "eslint .",
     "memes": "node scripts/memes.mjs"
   },
