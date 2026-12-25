@@ -140,7 +140,7 @@ const skills: SkillGroup[] = [
 
 export function Skills() {
     return (
-        <section id="skills" className="py-16 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-14">
+        <section id="skills" className="py-16 border-t border-neutral-200 dark:border-neutral-800 -scroll-mt-4">
             <div className="max-w-4xl mx-auto px-4">
                 <FadeIn>
                     <p className="font-mono text-green-700 dark:text-green-300 text-sm mb-2">expertise</p>

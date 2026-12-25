@@ -7,7 +7,7 @@ export function LibreDevOps() {
     return (
         <section
             id="libredevops"
-            className="py-16 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-14"
+            className="py-16 border-t border-neutral-200 dark:border-neutral-800 -scroll-mt-4"
         >
             <div className="max-w-4xl mx-auto px-4">
                 <FadeIn>
@@ -15,7 +15,7 @@ export function LibreDevOps() {
                     <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-4">
                         Libre DevOps
                     </h2>
-                    <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl mb-8">
+                    <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-prose mb-8">
                         <a
                             href={siteConfig.libredevops}
                             target="_blank"
@@ -34,7 +34,7 @@ export function LibreDevOps() {
                         <FadeIn
                             key={project.name}
                             delay={(i % 2) * 80}
-                            className="flex flex-col p-5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900"
+                            className="flex flex-col sm:last:odd:col-span-2 p-5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900"
                         >
                             <h3 className="font-semibold text-neutral-900 dark:text-neutral-100">
                                 {project.name}

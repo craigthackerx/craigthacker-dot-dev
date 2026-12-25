@@ -2,7 +2,7 @@
 name: Content change request
 about: Suggest a correction or improvement to content on craigthacker.dev
 title: "[Content]: "
-labels: content
+labels: documentation
 assignees: ""
 ---
 

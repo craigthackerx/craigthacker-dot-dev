@@ -109,10 +109,7 @@ export const VENDOR_TERMS = [
 
 // A flagged word a file has a real reason to use (a quotation, a tool's own output), as
 // 'path/from/root' -> exact phrases.
-export const ALLOWED = {
-    // What terraform init prints.
-    'components/terminal.tsx': ['Initializing'],
-};
+export const ALLOWED = {};
 
 const FENCE = /^\s*(`{3,}|~{3,})/;
 

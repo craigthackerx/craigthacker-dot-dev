@@ -25,7 +25,7 @@ const descriptions: Record<string, string> = {
     'meme7.jpg':
         '"It works on my machine." "Then we\'ll ship your machine." And that is how Docker was born.',
     'meme8.jpg':
-        'Start of sprint: a neat schoolboy wizard with a wand. End of sprint: a wild-eyed man in a dressing gown and monster slippers.',
+        'Start of sprint: a neat schoolboy wizard with a wand and a book. End of sprint: a wild-eyed man in a dressing gown and monster slippers, a pistol in each hand.',
     'meme9.jpg':
         'A man clutches his head in disbelief: "When they say they\'re an expert in agile after reading only 1 blog post."',
     'meme10.jpg':
@@ -39,7 +39,7 @@ const descriptions: Record<string, string> = {
     'meme14.jpg':
         'Craig, as a glowing skeleton villain, asks "Who are you?" A masked hero replies "We need help with some terraform you wrote." Craig: "Do you have the slightest idea how little that narrows it down?"',
     'meme15.jpg':
-        'A cartoon bear, more refined with each line of debugging: print(f"here is {bug}"), then in a tuxedo logging.warning(f"here is {bug}"), then grinning oddly at print("here is " + bug).',
+        'A cartoon bear judges three ways to print a bug. Bored: print(f"here is {bug}"). Smug, in a tuxedo: logging.warning(f"here is {bug}"). Gormless, with buck teeth and drool: print("here is " + bug).',
     'meme16.jpg':
         'Everyone: "You can\'t do that! It won\'t work." Craig, as a smug cartoon lobster lifting weights: "observe."',
 };

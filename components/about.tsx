@@ -1,12 +1,12 @@
 export function About() {
     return (
-        <section id="about" className="py-16 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-14">
+        <section id="about" className="py-16 border-t border-neutral-200 dark:border-neutral-800 -scroll-mt-4">
             <div className="max-w-4xl mx-auto px-4">
                 <p className="font-mono text-green-700 dark:text-green-300 text-sm mb-2">about</p>
                 <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
                     Who I am
                 </h2>
-                <div className="space-y-4 text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
+                <div className="space-y-4 text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-prose">
                     <p>
                         I studied computer networking at university and followed it with a postgrad in information
                         security - in hindsight, a fairly direct route to where I&apos;ve ended up. The career since has

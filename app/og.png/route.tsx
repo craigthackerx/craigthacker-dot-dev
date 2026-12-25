@@ -12,8 +12,15 @@ const WIDTH = 1200;
 const HEIGHT = 630;
 const PHOTO = 300;
 
+const font = (file: string) => readFile(path.join(process.cwd(), 'app/og.png/fonts', file));
+
 export async function GET() {
     const photo = await readFile(path.join(process.cwd(), 'public/craigthacker.jpg'));
+    const [regular, bold, mono] = await Promise.all([
+        font('Geist-Regular.ttf'),
+        font('Geist-Bold.ttf'),
+        font('GeistMono-Regular.ttf'),
+    ]);
     const photoUrl = `data:image/jpeg;base64,${photo.toString('base64')}`;
 
     return new ImageResponse(
@@ -32,7 +39,7 @@ export async function GET() {
                 }}
             >
                 <div style={{ display: 'flex', flexDirection: 'column', maxWidth: 660 }}>
-                    <div style={{ display: 'flex', fontSize: 30, color: '#86efac' }}>
+                    <div style={{ display: 'flex', fontFamily: 'Geist Mono', fontSize: 30, color: '#86efac' }}>
                         ~/{siteConfig.name.toLowerCase().replace(' ', '-')}
                     </div>
                     <div style={{ display: 'flex', fontSize: 80, fontWeight: 700, marginTop: 16 }}>
@@ -60,6 +67,14 @@ export async function GET() {
                 />
             </div>
         ),
-        { width: WIDTH, height: HEIGHT },
+        {
+            width: WIDTH,
+            height: HEIGHT,
+            fonts: [
+                { name: 'Geist', data: regular, weight: 400 },
+                { name: 'Geist', data: bold, weight: 700 },
+                { name: 'Geist Mono', data: mono, weight: 400 },
+            ],
+        },
     );
 }

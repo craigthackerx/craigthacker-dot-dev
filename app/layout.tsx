@@ -1,9 +1,13 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Providers } from './providers';
 import { siteMetadata } from '@/lib/metadata';
+import { themeColours } from '@/lib/site';
 
 export const metadata: Metadata = siteMetadata;
+
+// The browser's own bar matches the dark page. ThemeToggle changes it with the theme.
+export const viewport: Viewport = { themeColor: themeColours.dark };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (

@@ -34,7 +34,7 @@ export const projects: Project[] = [
         figure: `${figures.ldo} on PyPI`,
         summary:
             'A fast CLI and Python library for Entra ID, Defender XDR, Sentinel, Intune, Azure and PIM. It signs in as you, and reads unless given --write.',
-        install: 'pip install libre-devops-helpers',
+        install: 'uv tool install libre-devops-helpers',
         links: [
             { href: 'https://pypi.org/project/libre-devops-helpers/', label: 'PyPI' },
             { href: 'https://github.com/libre-devops/ldo-cli', label: 'GitHub' },
@@ -56,13 +56,24 @@ export const projects: Project[] = [
         ],
     },
     {
+        name: 'My SOC Shift',
+        figure: 'proof of concept',
+        summary:
+            "A Windows app that runs a security team's daily checks in Defender, PIM and Jira as runbooks. It is a small, free proof of concept, open source under MIT, with demo data built in, so you can try it without a tenant.",
+        links: [
+            { href: siteConfig.mySocShift, label: 'Overview' },
+            { href: 'https://apps.microsoft.com/detail/9MWN4SMS4LLQ', label: 'Microsoft Store' },
+            { href: 'https://github.com/libre-devops/my-soc-shift', label: 'GitHub' },
+        ],
+    },
+    {
         name: 'Standards and cheat sheets',
         figure: 'libredevops.org',
         summary: `The Azure naming convention, coding standards for Terraform, Python, PowerShell and Bash, and ${figures.cheatsheets} cheat sheets from KQL and Defender XDR to Git.`,
         links: [
             {
                 href: `${siteConfig.libredevops}/docs/documents/azure-naming-convention/`,
-                label: 'Naming standard',
+                label: 'Naming convention',
             },
             { href: `${siteConfig.libredevops}/docs/cheatsheets/`, label: 'Cheat sheets' },
         ],
