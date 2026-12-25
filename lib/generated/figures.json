@@ -1,7 +1,7 @@
 {
-    "ldo": "0.21.1",
-    "helpers": "3.8.1",
-    "modules": 169,
-    "azurermModules": 121,
+    "ldo": "0.22.0",
+    "helpers": "3.8.2",
+    "modules": 180,
+    "azurermModules": 123,
     "cheatsheets": 26
 }

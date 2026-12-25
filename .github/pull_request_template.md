@@ -16,7 +16,7 @@ Brief description of the change.
 
 Describe how this was tested.
 
-- [ ] `npm run dev` passes locally
+- [ ] `npm run lint` passes
 - [ ] `npm run build` succeeds
 - [ ] TypeScript check passes (`npx tsc --noEmit`)
 - [ ] GitHub Actions pipeline passed

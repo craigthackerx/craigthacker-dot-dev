@@ -1,23 +1,7 @@
 'use client';
 
-import { useEffect, useState, useSyncExternalStore } from 'react';
-
-const commands: { cmd: string; output: string }[] = [
-    { cmd: 'az account show', output: '{ "name": "prod-platform", "state": "Enabled" }' },
-    { cmd: 'terraform init', output: 'Initializing the backend... Success!' },
-    { cmd: 'pip install libre-devops-helpers', output: 'Installed. Try: ldo --help' },
-    { cmd: 'ldo xdr incidents top', output: 'High    Multi-stage incident on one endpoint    Active' },
-    { cmd: 'ldo terraform sort --check', output: '0 of 4 not in order' },
-    { cmd: 'aws sts get-caller-identity', output: 'Account: 123456789012  Role: platform-deployer' },
-    { cmd: 'docker run -it --rm alpine sh', output: '/ #' },
-    { cmd: 'kubectl get pods -n platform', output: 'platform-api-7d9f8c   1/1   Running   0   2d' },
-    { cmd: 'go build ./...', output: 'Build complete.' },
-    { cmd: 'pwsh -c Get-AzContext', output: 'Account: craig@craigthacker.dev  Environment: AzureCloud' },
-    { cmd: 'mdatp health', output: 'healthy: true  licensed: true  engine_version: 101.24092.0004' },
-    { cmd: 'nmap -sC -sV -oN scan.txt 10.0.1.1', output: 'PORT   STATE SERVICE VERSION  22/tcp open  ssh  OpenSSH 8.9' },
-];
-
-type Phase = 'typing' | 'output' | 'pause';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { examples, firstFrame, nextStep } from '@/lib/terminal';
 
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
@@ -37,83 +21,80 @@ function useReducedMotion() {
 }
 
 export function Terminal() {
-    const [cmdIdx, setCmdIdx] = useState(0);
-    const [typed, setTyped] = useState('');
-    const [showOutput, setShowOutput] = useState(false);
-    const [phase, setPhase] = useState<Phase>('typing');
+    const box = useRef<HTMLDivElement>(null);
+    const [frame, setFrame] = useState(firstFrame);
+    const [paused, setPaused] = useState(false);
+    const [onScreen, setOnScreen] = useState(true);
     const reducedMotion = useReducedMotion();
+    const finished = nextStep(frame) === null;
 
-    // Animation state machine. With reduced motion nothing is scheduled, and the first
-    // command is shown whole with its output.
     useEffect(() => {
-        if (reducedMotion) return;
-        const current = commands[cmdIdx];
+        if (!box.current) return;
+        const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+        observer.observe(box.current);
+        return () => observer.disconnect();
+    }, []);
 
-        if (phase === 'typing') {
-            if (typed.length < current.cmd.length) {
-                const t = setTimeout(
-                    () => setTyped(current.cmd.slice(0, typed.length + 1)),
-                    55 + Math.random() * 35,
-                );
-                return () => clearTimeout(t);
-            }
-            const t = setTimeout(() => {
-                setShowOutput(true);
-                setPhase('output');
-            }, 480);
-            return () => clearTimeout(t);
-        }
+    // Nothing is scheduled while it is paused, scrolled away or finished, or for people who
+    // ask for less motion: they see the first command whole, with its output.
+    useEffect(() => {
+        if (reducedMotion || paused || !onScreen) return;
+        const step = nextStep(frame);
+        if (!step) return;
+        const timer = setTimeout(() => setFrame(step.frame), step.wait);
+        return () => clearTimeout(timer);
+    }, [frame, paused, onScreen, reducedMotion]);
 
-        if (phase === 'output') {
-            const t = setTimeout(() => {
-                setShowOutput(false);
-                setPhase('pause');
-            }, 1800);
-            return () => clearTimeout(t);
-        }
+    const onButton = () => {
+        if (finished) setFrame(firstFrame);
+        else setPaused((p) => !p);
+    };
 
-        if (phase === 'pause') {
-            const t = setTimeout(() => {
-                setTyped('');
-                setCmdIdx((i) => (i + 1) % commands.length);
-                setPhase('typing');
-            }, 350);
-            return () => clearTimeout(t);
-        }
-    }, [phase, typed, cmdIdx, reducedMotion]);
-
-    const current = reducedMotion ? commands[0] : commands[cmdIdx];
-    const command = reducedMotion ? current.cmd : typed;
-    const outputShown = reducedMotion || showOutput;
+    const example = examples[reducedMotion ? 0 : frame.example];
+    const command = reducedMotion ? example.cmd : example.cmd.slice(0, frame.typed);
+    const still = reducedMotion || paused || finished;
 
     return (
-        // One image to a screen reader, so it is not read out a letter at a time
         <div
-            role="img"
-            aria-label="An animated terminal typing commands I use day to day: az, terraform, ldo, kubectl and more"
+            ref={box}
             className="rounded-lg overflow-hidden border border-neutral-700 bg-neutral-900 shadow-xl font-mono text-sm"
         >
             {/* Title bar */}
-            <div className="flex items-center gap-1.5 px-4 py-2.5 bg-neutral-800 border-b border-neutral-700">
+            <div className="flex items-center gap-1.5 pl-4 pr-1 h-9 bg-neutral-800 border-b border-neutral-700">
                 <span className="w-3 h-3 rounded-full bg-red-500/80" />
                 <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
                 <span className="w-3 h-3 rounded-full bg-green-500/80" />
                 <span className="ml-3 text-xs text-neutral-400">craig@devbox: ~</span>
+                <button
+                    type="button"
+                    onClick={onButton}
+                    className="ml-auto h-full px-3 text-xs text-neutral-300 hover:text-white transition-colors -outline-offset-2 outline-green-300 motion-reduce:hidden noscript:hidden"
+                >
+                    {finished ? 'Play again' : paused ? 'Play' : 'Pause'}
+                    <span className="sr-only"> the terminal animation</span>
+                </button>
             </div>
 
             {/* Terminal body: tall enough for a command and its output wrapped onto two lines
-                each on a small phone, so the page below never moves */}
-            <div className="px-4 py-4 h-32 sm:h-24 flex flex-col justify-start gap-1">
+                each on a small phone, so the page below never moves. One image to a screen
+                reader, so it is not read out a letter at a time. */}
+            <div
+                role="img"
+                aria-label="A terminal typing commands I use day to day: az, terraform, ldo, kubectl and more"
+                className="px-4 py-4 h-32 sm:h-24 flex flex-col justify-start gap-1"
+            >
                 <div className="flex items-start gap-2">
                     <span className="text-green-400 select-none flex-shrink-0">$</span>
                     <span className="text-neutral-100 [overflow-wrap:anywhere]">
                         {command}
-                        <span className="inline-block w-2 h-4 bg-green-400 align-text-bottom ml-px animate-blink motion-reduce:animate-none" />
+                        <span
+                            className={`inline-block w-2 h-4 bg-green-400 align-text-bottom ml-px motion-reduce:animate-none noscript:animate-none ${still ? '' : 'animate-blink'}`}
+                        />
                     </span>
                 </div>
-                {outputShown && (
-                    <div className="text-neutral-400 pl-4 text-xs leading-relaxed [overflow-wrap:anywhere]">
-                        {current.output}
+                {(reducedMotion || frame.printed) && (
+                    <div className="text-neutral-400 pl-4 text-xs leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">
+                        {example.output}
                     </div>
                 )}
             </div>

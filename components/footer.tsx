@@ -16,7 +16,7 @@ export function Footer() {
                         source on GitHub
                     </a>
                 </p>
-                <SocialLinks />
+                <SocialLinks className="print:hidden" />
             </div>
         </footer>
     );

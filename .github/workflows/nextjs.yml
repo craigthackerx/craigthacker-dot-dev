@@ -61,7 +61,7 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      # The wording rules in AI.md: no em or en dashes, straight quotes, no attribution phrases.
+      # The wording rules in AI.md, the terminal's steps and security.txt.
       - name: Unit tests
         run: npm test
 
@@ -83,6 +83,8 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: out/
+          # .well-known/security.txt: without this, names that start with a dot are left out
+          include-hidden-files: true
 
   deploy:
     name: Deploy to GitHub Pages

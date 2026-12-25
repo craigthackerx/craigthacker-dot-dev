@@ -11,7 +11,7 @@ export default function NotFound() {
     return (
         <>
             <Navbar />
-            <main className="max-w-4xl mx-auto px-4 py-24">
+            <main id="main" className="max-w-4xl mx-auto px-4 py-24">
                 <p className="font-mono text-green-700 dark:text-green-300 text-sm mb-2">404</p>
                 <h1 className="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
                     Page not found

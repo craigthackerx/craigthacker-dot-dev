@@ -13,12 +13,12 @@ export const metadata: Metadata = pageMetadata({
 export default function MemesPage() {
     return (
         <>
-            <Navbar />
-            <main className="max-w-4xl mx-auto px-4 py-16">
+            <Navbar current="/memes" />
+            <main id="main" className="max-w-4xl mx-auto px-4 py-16">
                 <p className="font-mono text-green-700 dark:text-green-300 text-sm mb-2">entertainment</p>
                 <h1 className="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Memes</h1>
                 <p className="text-neutral-600 dark:text-neutral-400 text-sm mb-10 max-w-xl">
-                    Click any image to open it. Use arrow keys or the buttons to navigate.
+                    Open a picture, then use the arrow keys, the buttons or a swipe to see the next.
                 </p>
 
                 <MemeGrid />

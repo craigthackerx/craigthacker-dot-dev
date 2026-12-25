@@ -1,7 +1,14 @@
 @import "tailwindcss";
 
 /* Tailwind v4 requires explicit class-based dark variant when using next-themes */
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark {
+    /* Paper is white, so a page printed from the dark theme takes the light colours */
+    @media not print {
+        &:where(.dark, .dark *) {
+            @slot;
+        }
+    }
+}
 
 @theme {
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -27,6 +34,9 @@
         scroll-behavior: smooth;
         /* Keep the page from shifting sideways when the meme viewer hides the scrollbar */
         scrollbar-gutter: stable;
+        /* Keep a focused link clear of the sticky header. The sections take 1rem of it back
+           (-scroll-mt-4), so a link to one stops at the header's edge. */
+        scroll-padding-top: 4.5rem;
     }
 
     /* The page behind the meme viewer stays put while it is open */
@@ -47,12 +57,41 @@
         font-family: var(--font-sans, system-ui, sans-serif);
     }
 
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-green-700 dark:outline-green-300;
+    }
+
     /* On paper nothing scrolls into view, so nothing waits to fade in */
     @media print {
         [data-fade] {
             opacity: 1 !important;
             transform: none !important;
             transition: none !important;
+        }
+
+        /* next-themes writes the colour scheme on the html element itself */
+        html {
+            color-scheme: light !important;
+        }
+
+        h2, h3 {
+            break-after: avoid;
+        }
+
+        main li, main [data-fade] {
+            break-inside: avoid;
+        }
+
+        /* Keep the filled buttons filled, and say where each link goes */
+        main a {
+            print-color-adjust: exact;
+        }
+
+        main a[target='_blank']::after, main a[href^='mailto:']::after {
+            content: ' (' attr(href) ')';
+            font-size: 0.75em;
+            font-weight: 400;
+            overflow-wrap: anywhere;
         }
     }
 

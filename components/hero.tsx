@@ -51,18 +51,17 @@ export function Hero() {
                     <div className="flex-shrink-0 flex justify-center md:justify-end">
                         <div className="relative w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden ring-4 ring-green-700/20 dark:ring-green-300/20">
                             <Image
-                                src="/craigthacker.jpg"
+                                src="/craigthacker.webp"
                                 alt="Craig Thacker"
                                 fill
-                                sizes="(max-width: 768px) 160px, 192px"
                                 className="object-cover"
-                                priority
+                                preload
                             />
                         </div>
                     </div>
                 </div>
 
-                <div className="mt-10">
+                <div className="mt-10 print:hidden">
                     <Terminal />
                 </div>
             </div>
