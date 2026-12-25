@@ -17,7 +17,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 interface RowProps {
     href: string;
-    image?: string;
+    image: string;
     name: string;
     // The small line under the name
     children: ReactNode;
@@ -32,7 +32,7 @@ function Row({ href, image, name, children }: RowProps) {
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 px-2 py-1.5 -mx-2 rounded-md text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
             >
-                {image && <Image src={image} alt="" width={48} height={48} loading="lazy" />}
+                <Image src={image} alt="" width={48} height={48} loading="lazy" />
                 <span className="flex-1">
                     <span className="block text-neutral-900 dark:text-neutral-100">{name}</span>
                     <span className="block text-neutral-600 dark:text-neutral-400">{children}</span>

@@ -15,7 +15,7 @@ export interface Cert {
     issuer: string;
     // The badge picture in public/certs
     image: string;
-    // The certificate or badge itself where it has a public page, else what the certification is
+    // The certificate or badge itself, where anyone can check it
     href: string;
     // The day it runs out. Change it after a renewal. Left out when it never does.
     expires?: string;
@@ -24,7 +24,7 @@ export interface Cert {
 // One that is dated by the year it was earned
 export interface Earned {
     name: string;
-    image?: string;
+    image: string;
     href: string;
     year: number;
 }
@@ -47,7 +47,7 @@ export const certs: Cert[] = [
         level: 'expert',
         issuer: 'Microsoft',
         image: '/certs/microsoft-expert.webp',
-        href: 'https://learn.microsoft.com/en-gb/credentials/certifications/cybersecurity-architect-expert/',
+        href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/19c350dbe396db70',
         expires: '2027-10-24',
     },
     {
@@ -55,7 +55,7 @@ export const certs: Cert[] = [
         level: 'expert',
         issuer: 'Microsoft',
         image: '/certs/microsoft-expert.webp',
-        href: 'https://learn.microsoft.com/en-gb/credentials/certifications/azure-solutions-architect/',
+        href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/b3833409a207659b',
         expires: '2027-10-05',
     },
     {
@@ -63,7 +63,7 @@ export const certs: Cert[] = [
         level: 'expert',
         issuer: 'Microsoft',
         image: '/certs/microsoft-expert.webp',
-        href: 'https://learn.microsoft.com/en-gb/credentials/certifications/devops-engineer/',
+        href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/fe4b8512332df4c',
         expires: '2027-09-02',
     },
     {
@@ -71,7 +71,7 @@ export const certs: Cert[] = [
         level: 'expert',
         issuer: 'Microsoft',
         image: '/certs/microsoft-expert.webp',
-        href: 'https://learn.microsoft.com/en-gb/credentials/certifications/agentic-ai-business-solutions-architect/',
+        href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/eafe8d4f7117caed',
         expires: '2027-06-24',
     },
     {
@@ -79,7 +79,7 @@ export const certs: Cert[] = [
         level: 'associate',
         issuer: 'Microsoft',
         image: '/certs/microsoft-associate.webp',
-        href: 'https://learn.microsoft.com/en-gb/credentials/certifications/azure-administrator/',
+        href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/41d46978ac96ee95',
         expires: '2027-04-06',
     },
     {
@@ -87,7 +87,7 @@ export const certs: Cert[] = [
         level: 'associate',
         issuer: 'Microsoft',
         image: '/certs/microsoft-associate.webp',
-        href: 'https://learn.microsoft.com/en-gb/credentials/certifications/windows-server-hybrid-administrator/',
+        href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/c6b51820b834d67f',
         expires: '2027-07-27',
     },
     {
@@ -95,7 +95,7 @@ export const certs: Cert[] = [
         level: 'associate',
         issuer: 'Microsoft',
         image: '/certs/microsoft-specialty.webp',
-        href: 'https://learn.microsoft.com/en-gb/credentials/certifications/azure-virtual-desktop-specialty/',
+        href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/2e741f4d7b24963',
         expires: '2028-03-01',
     },
     {
@@ -111,7 +111,7 @@ export const certs: Cert[] = [
         level: 'associate',
         issuer: 'Microsoft',
         image: '/certs/microsoft-associate.webp',
-        href: 'https://learn.microsoft.com/en-gb/credentials/certifications/azure-ai-apps-and-agents-developer-associate/',
+        href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/bf2cd1ae77fc15e5',
         expires: '2027-06-24',
     },
     {
@@ -119,7 +119,7 @@ export const certs: Cert[] = [
         level: 'associate',
         issuer: 'Microsoft',
         image: '/certs/microsoft-associate.webp',
-        href: 'https://learn.microsoft.com/en-gb/credentials/certifications/azure-security-engineer/',
+        href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/d6fb0ebc8b6f9232',
         expires: '2027-11-03',
     },
     {
@@ -135,7 +135,7 @@ export const certs: Cert[] = [
         level: 'fundamentals',
         issuer: 'Microsoft',
         image: '/certs/microsoft-fundamentals.webp',
-        href: 'https://learn.microsoft.com/en-gb/credentials/certifications/azure-fundamentals/',
+        href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/319b9955a6f45917',
     },
 ];
 
@@ -143,21 +143,25 @@ export const certs: Cert[] = [
 export const appliedSkills: Earned[] = [
     {
         name: 'Defend against cyberthreats with Microsoft Defender XDR',
+        image: '/certs/microsoft-applied-skills.webp',
         href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/1da055b2a535635d',
         year: 2026,
     },
     {
         name: 'Configure SIEM security operations using Microsoft Sentinel',
+        image: '/certs/microsoft-applied-skills.webp',
         href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/6251ac41f6b9b909',
         year: 2023,
     },
     {
         name: 'Configure secure access to your workloads using Azure networking',
+        image: '/certs/microsoft-applied-skills.webp',
         href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/9de64702c6f551b6',
         year: 2023,
     },
     {
         name: 'Secure storage for Azure Files and Azure Blob Storage',
+        image: '/certs/microsoft-applied-skills.webp',
         href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/8ea299a5237cb2a3',
         year: 2023,
     },
@@ -167,13 +171,13 @@ export const expiredCerts: Earned[] = [
     {
         name: 'Azure Developer Associate',
         image: '/certs/microsoft-developer.webp',
-        href: 'https://www.credly.com/badges/2c91a989-9085-4ca1-8b64-a908dac71ce8/public_url',
+        href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/a1a18c3a48aa0f58',
         year: 2021,
     },
     {
         name: 'Azure Network Engineer Associate',
         image: '/certs/microsoft-network-engineer.webp',
-        href: 'https://www.credly.com/badges/c740c9db-ba84-415e-99c7-a79c77dc739d/public_url',
+        href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/fca0f40c324bc6d0',
         year: 2021,
     },
     {

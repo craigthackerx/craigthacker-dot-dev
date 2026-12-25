@@ -48,8 +48,8 @@ test('security.txt has what RFC 9116 requires, and is valid for less than a year
 
 test('each certification has its picture, a page of its own and a real date', () => {
     for (const cert of [...certs, ...appliedSkills, ...expiredCerts]) {
-        if (cert.image) assert.ok(existsSync(new URL(`../../public${cert.image}`, import.meta.url)), `${cert.image} is missing`);
-        assert.match(cert.href, /^https:\/\/(www\.credly\.com\/badges|learn\.microsoft\.com\/en-gb)\/.+/);
+        assert.ok(existsSync(new URL(`../../public${cert.image}`, import.meta.url)), `${cert.image} is missing`);
+        assert.match(cert.href, /^https:\/\/(www\.credly\.com\/badges\/[0-9a-f-]{36}\/public_url|learn\.microsoft\.com\/en-gb\/users\/craig-thacker\/credentials\/[0-9a-f]{15,16})$/);
         if (cert.expires) assert.equal(new Date(cert.expires).toISOString().slice(0, 10), cert.expires);
         if (cert.year) assert.ok(cert.year >= 2020 && cert.year <= 2026, `${cert.name}: ${cert.year}`);
     }
