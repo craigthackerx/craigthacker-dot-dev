@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { siteConfig } from '@/lib/site';
+import { Certs } from './certs';
 import { Terminal } from './terminal';
 
 export function Hero() {
@@ -46,6 +47,7 @@ export function Hero() {
                             >
                                 Libre DevOps
                             </a>
+                            <Certs />
                         </div>
                     </div>
 

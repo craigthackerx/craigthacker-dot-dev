@@ -1,7 +1,9 @@
-// Tests for the terminal's steps and for security.txt. Run with `npm test`.
+// Tests for the terminal's steps, security.txt and the certifications. Run with `npm test`.
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 
+import { certs, inDate } from '../../lib/certs.ts';
 import { securityTxt } from '../../lib/security-txt.ts';
 import { examples, firstFrame, nextStep } from '../../lib/terminal.ts';
 
@@ -42,4 +44,20 @@ test('security.txt has what RFC 9116 requires, and is valid for less than a year
     const days = (new Date(field('Expires')[0]) - now) / 86_400_000;
     assert.ok(days > 300 && days < 365, `valid for ${days} days`);
     assert.ok(text.endsWith('\n'));
+});
+
+test('each certification has its picture, its own badge page and a real date', () => {
+    for (const cert of certs) {
+        assert.ok(existsSync(new URL(`../../public${cert.image}`, import.meta.url)), `${cert.image} is missing`);
+        assert.match(cert.href, /^https:\/\/(www\.credly\.com|learn\.microsoft\.com)\/.+/);
+        assert.equal(new Date(cert.expires).toISOString().slice(0, 10), cert.expires);
+    }
+    assert.equal(new Set(certs.map((cert) => cert.href)).size, certs.length);
+});
+
+test('a certification shows on its last day and not on the day after', () => {
+    const [cert] = certs;
+    const one = [{ ...cert, expires: '2028-08-02' }];
+    assert.equal(inDate(one, '2028-08-02').length, 1);
+    assert.equal(inDate(one, '2028-08-03').length, 0);
 });
