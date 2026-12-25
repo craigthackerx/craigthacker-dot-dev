@@ -99,6 +99,7 @@ const skills: SkillGroup[] = [
             'Entra ID',
             'Detection as Code',
             'Policy as Code',
+            'Cloud Security',
             'CSPM',
             'SIEM Integration',
             'Zero Trust',

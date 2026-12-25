@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { X } from 'lucide-react';
-import { certs, credly, inDate } from '@/lib/certs';
+import { certs, credly, inDate, learn } from '@/lib/certs';
 
 const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
@@ -39,6 +39,10 @@ export function Certs() {
                         <X size={16} />
                     </button>
                 </div>
+                <p className="mb-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                    Experience beats certs, but certs beat guessing. And university? &quot;Education&apos;s
+                    purpose is to replace an empty mind with an open one&quot;, a line credited to Malcolm Forbes.
+                </p>
                 <ul className="flex flex-col gap-1">
                     {current.map((cert) => (
                         <li key={cert.href}>
@@ -60,7 +64,7 @@ export function Certs() {
                         </li>
                     ))}
                 </ul>
-                <p className="mt-4 text-sm">
+                <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
                     <a
                         href={credly}
                         target="_blank"
@@ -68,6 +72,14 @@ export function Certs() {
                         className="text-green-700 dark:text-green-300 hover:underline font-medium"
                     >
                         All badges on Credly
+                    </a>
+                    <a
+                        href={learn}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-green-700 dark:text-green-300 hover:underline font-medium"
+                    >
+                        Training on Microsoft Learn
                     </a>
                 </p>
             </div>
