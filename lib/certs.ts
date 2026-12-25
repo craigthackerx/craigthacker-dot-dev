@@ -23,6 +23,13 @@ export const certs: Cert[] = [
         expires: '2028-08-02',
     },
     {
+        name: 'Microsoft Certified: Security Operations Analyst Associate',
+        issuer: 'Microsoft',
+        image: '/certs/microsoft-associate.webp',
+        href: 'https://learn.microsoft.com/en-gb/users/craig-thacker/credentials/f7ffeb94572745a8',
+        expires: '2027-06-14',
+    },
+    {
         name: 'HashiCorp Certified: Terraform Associate (003)',
         issuer: 'IBM Professional Certification',
         image: '/certs/terraform-associate.webp',
