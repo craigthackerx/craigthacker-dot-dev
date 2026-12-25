@@ -4,6 +4,7 @@ import { Hero } from '@/components/hero';
 import { About } from '@/components/about';
 import { Skills } from '@/components/skills';
 import { LibreDevOps } from '@/components/libre-devops';
+import { Certs } from '@/components/certs';
 import { Footer } from '@/components/footer';
 import { pageMetadata } from '@/lib/metadata';
 import { siteConfig } from '@/lib/site';
@@ -39,7 +40,9 @@ export default function Home() {
                 <Skills />
                 <LibreDevOps />
             </main>
-            <Footer />
+            <Footer>
+                <Certs />
+            </Footer>
         </>
     );
 }
