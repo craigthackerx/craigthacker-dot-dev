@@ -9,6 +9,7 @@ import {
     Shield,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
+import { Certs } from './certs';
 import { FadeIn } from './fade-in';
 
 // A group's colours, as whole class names so Tailwind can find them. The chip text is a dark
@@ -180,6 +181,10 @@ export function Skills() {
                             </FadeIn>
                         );
                     })}
+                </div>
+
+                <div className="mt-8 text-neutral-600 dark:text-neutral-400 print:hidden">
+                    Experience beats certs, but certs beat guessing. <Certs />
                 </div>
             </div>
         </section>

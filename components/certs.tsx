@@ -54,22 +54,19 @@ function EarnedList({ title, list }: { title: string; list: Earned[] }) {
     );
 }
 
-// A quiet link for the footer and the panel it opens. The browser's own popover does the work: Escape or a click
+// A text link and the panel it opens. The browser's own popover does the work: Escape or a click
 // outside closes it, there is no script, and the pictures load only once it is open.
 export function Certs() {
     const current = inDate(certs, new Date().toISOString().slice(0, 10));
 
     return (
         <>
-            <span aria-hidden="true" className="hidden sm:inline ml-[1ch] print:hidden">
-                -
-            </span>
             <button
                 type="button"
                 popoverTarget="certs"
-                className="px-[1ch] py-2 cursor-pointer hover:text-green-700 dark:hover:text-green-300 transition-colors print:hidden"
+                className="py-1 cursor-pointer text-green-700 dark:text-green-300 hover:underline font-medium"
             >
-                certs
+                See my certs
             </button>
             <div
                 id="certs"
@@ -93,8 +90,8 @@ export function Certs() {
                     </button>
                 </div>
                 <p className="mb-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-                    Experience beats certs, but certs beat guessing. And university? &quot;Education&apos;s
-                    purpose is to replace an empty mind with an open one&quot;, a line credited to Malcolm Forbes.
+                    As for university: &quot;Education&apos;s purpose is to replace an empty mind with an open
+                    one&quot;, a line credited to Malcolm Forbes.
                 </p>
                 <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                     <a
