@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { appliedSkills, certs, expiredCerts, inDate } from '../../lib/certs.ts';
+import { appliedSkills, certs, expiredCerts, inDate, levels } from '../../lib/certs.ts';
 import { securityTxt } from '../../lib/security-txt.ts';
 import { examples, firstFrame, nextStep } from '../../lib/terminal.ts';
 
@@ -56,6 +56,17 @@ test('each certification has its picture, a page of its own and a real date', ()
     const all = [...certs, ...appliedSkills, ...expiredCerts];
     assert.equal(new Set(all.map((cert) => cert.href)).size, all.length);
     assert.equal(new Set(all.map((cert) => cert.name)).size, all.length);
+});
+
+test('every certification has a score out of 10 and a take, and each list runs hardest first', () => {
+    for (const cert of [...certs, ...expiredCerts]) {
+        assert.ok(Number.isInteger(cert.score) && cert.score >= 0 && cert.score <= 10, `${cert.name}: ${cert.score}`);
+        assert.ok(cert.thoughts.length > 40, `${cert.name} has no take`);
+    }
+    for (const list of [...Object.keys(levels).map((level) => certs.filter((cert) => cert.level === level)), expiredCerts]) {
+        const scores = list.map((cert) => cert.score);
+        assert.deepEqual(scores, [...scores].sort((a, b) => b - a));
+    }
 });
 
 test('a certification shows on its last day and not on the day after', () => {

@@ -1,15 +1,16 @@
 import Image from 'next/image';
 import { X } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { appliedSkills, certs, credly, expiredCerts, inDate, learn, levels } from '@/lib/certs';
+import { appliedSkills, appliedSkillsThoughts, certs, credly, expiredCerts, inDate, learn, levels } from '@/lib/certs';
 import type { Earned } from '@/lib/certs';
 
 const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
     return (
         <>
             <h3 className="mt-5 mb-1 text-sm font-bold text-neutral-900 dark:text-neutral-100">{title}</h3>
+            {note && <p className="mb-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{note}</p>}
             <ul className="flex flex-col">{children}</ul>
         </>
     );
@@ -19,11 +20,13 @@ interface RowProps {
     href: string;
     image: string;
     name: string;
+    score?: number;
+    thoughts?: string;
     // The small line under the name
     children: ReactNode;
 }
 
-function Row({ href, image, name, children }: RowProps) {
+function Row({ href, image, name, score, thoughts, children }: RowProps) {
     return (
         <li>
             <a
@@ -38,15 +41,27 @@ function Row({ href, image, name, children }: RowProps) {
                     <span className="block text-neutral-600 dark:text-neutral-400">{children}</span>
                 </span>
             </a>
+            {thoughts && (
+                // One name for them all, so opening one closes the last
+                <details name="thoughts" className="group ml-15 mb-2 text-sm">
+                    <summary className="flex items-center gap-3 w-fit list-none [&::-webkit-details-marker]:hidden cursor-pointer text-xs text-neutral-600 dark:text-neutral-400">
+                        <span className="px-2 py-1 rounded border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 group-hover:border-green-700 group-hover:text-green-700 dark:group-hover:border-green-300 dark:group-hover:text-green-300 transition-colors">
+                            My thoughts<span className="sr-only"> on {name}</span>
+                        </span>
+                        {score && <span>Difficulty {score}/10</span>}
+                    </summary>
+                    <p className="mt-2 leading-relaxed text-neutral-700 dark:text-neutral-300">{thoughts}</p>
+                </details>
+            )}
         </li>
     );
 }
 
-function EarnedList({ title, list }: { title: string; list: Earned[] }) {
+function EarnedList({ title, note, list }: { title: string; note?: string; list: Earned[] }) {
     return (
-        <Section title={title}>
+        <Section title={title} note={note}>
             {list.map((item) => (
-                <Row key={item.name} href={item.href} image={item.image} name={item.name}>
+                <Row key={item.name} {...item}>
                     Earned in {item.year}
                 </Row>
             ))}
@@ -117,7 +132,7 @@ export function Certs() {
                         list.length > 0 && (
                             <Section key={level} title={title}>
                                 {list.map((cert) => (
-                                    <Row key={cert.name} href={cert.href} image={cert.image} name={cert.name}>
+                                    <Row key={cert.name} {...cert}>
                                         {cert.issuer}
                                         {cert.expires && `, valid to ${day.format(new Date(cert.expires))}`}
                                     </Row>
@@ -127,7 +142,7 @@ export function Certs() {
                     );
                 })}
                 <EarnedList title="Since expired" list={expiredCerts} />
-                <EarnedList title="Microsoft Applied Skills" list={appliedSkills} />
+                <EarnedList title="Microsoft Applied Skills" note={appliedSkillsThoughts} list={appliedSkills} />
             </div>
         </>
     );
