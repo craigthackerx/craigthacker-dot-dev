@@ -9,6 +9,8 @@
     "dev": "NODE_OPTIONS=--max-old-space-size=4096 next dev",
     "build": "node scripts/fetch-figures.mjs && next build",
     "lint": "eslint .",
+    "prose": "node scripts/check-prose.mjs",
+    "test": "node --test scripts/tests/*.test.mjs",
     "memes": "node scripts/memes.mjs"
   },
   "dependencies": {

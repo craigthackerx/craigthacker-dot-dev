@@ -56,8 +56,10 @@ lib/
     figures.json      # Release versions and counts for the cards, refreshed by the build
 
 scripts/
+  check-prose.mjs     # Checks the words against the house rules in AI.md
   fetch-figures.mjs   # Reads the versions and counts the open source cards show
   memes.mjs           # Makes meme thumbnails and records image sizes
+  tests/              # Tests for the scripts, run by `npm test`
 
 public/               # Static assets (photo, meme images and their thumbnails)
 ```
@@ -75,6 +77,8 @@ Open [http://localhost:3000](http://localhost:3000).
 npm run build     # refresh the figures, then static export → out/
 npm run lint      # ESLint
 npx tsc --noEmit  # type check
+npm test          # the wording rules: no em or en dashes, straight quotes, no attribution phrases
+npm run prose     # every break of the wording rules, warnings included
 npm run memes     # meme thumbnails + sizes, after adding an image
 ```
 
@@ -91,6 +95,8 @@ npm run memes     # meme thumbnails + sizes, after adding an image
 **Add a meme**: drop the image into `public/memes/`, run `npm run memes`, and add a line describing it to `lib/memes.ts`. Commit the thumbnail and `lib/meme-sizes.json` that the script writes.
 
 ## Contributing
+
+[AI.md](AI.md) has the rules for wording, facts and pull requests, for people as much as for assistants.
 
 Issues and pull requests are welcome. Use the issue templates for bug reports, feature requests, or content change suggestions.
 
