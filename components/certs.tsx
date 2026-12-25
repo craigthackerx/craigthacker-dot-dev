@@ -43,14 +43,12 @@ function Row({ href, image, name, score, thoughts, children }: RowProps) {
             </a>
             {thoughts && (
                 // One name for them all, so opening one closes the last
-                <details name="thoughts" className="group ml-15 mb-2 text-sm">
-                    <summary className="flex items-center gap-3 w-fit list-none [&::-webkit-details-marker]:hidden cursor-pointer text-xs text-neutral-600 dark:text-neutral-400">
-                        <span className="px-2 py-1 rounded border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 group-hover:border-green-700 group-hover:text-green-700 dark:group-hover:border-green-300 dark:group-hover:text-green-300 transition-colors">
-                            My thoughts<span className="sr-only"> on {name}</span>
-                        </span>
-                        {score && <span>Difficulty {score}/10</span>}
+                <details name="thoughts" className="ml-15 mb-2 text-sm">
+                    <summary className="w-fit list-none [&::-webkit-details-marker]:hidden cursor-pointer px-2 py-1 rounded border border-neutral-300 dark:border-neutral-700 text-xs text-neutral-700 dark:text-neutral-300 hover:border-green-700 hover:text-green-700 dark:hover:border-green-300 dark:hover:text-green-300 transition-colors">
+                        My thoughts<span className="sr-only"> on {name}</span>
                     </summary>
-                    <p className="mt-2 leading-relaxed text-neutral-700 dark:text-neutral-300">{thoughts}</p>
+                    {score && <p className="mt-2 font-medium text-neutral-900 dark:text-neutral-100">Difficulty {score}/10</p>}
+                    <p className="mt-1 leading-relaxed text-neutral-700 dark:text-neutral-300">{thoughts}</p>
                 </details>
             )}
         </li>
