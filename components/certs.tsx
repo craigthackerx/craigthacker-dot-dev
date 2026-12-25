@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { X } from 'lucide-react';
-import { certs, credly, inDate, learn } from '@/lib/certs';
+import { certs, credly, earlierCerts, inDate, learn } from '@/lib/certs';
 
 const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
@@ -25,7 +25,7 @@ export function Certs() {
                 aria-labelledby="certs-title"
                 className="m-auto w-[min(28rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 backdrop:bg-black/50"
             >
-                <div className="flex items-center justify-between gap-4 mb-3">
+                <div className="sticky -top-5 -mx-5 -mt-5 px-5 pt-5 pb-3 flex items-center justify-between gap-4 bg-white dark:bg-neutral-900">
                     <h2 id="certs-title" className="text-lg font-bold text-neutral-900 dark:text-neutral-100">
                         Certifications
                     </h2>
@@ -60,6 +60,26 @@ export function Certs() {
                                         Valid to {day.format(new Date(cert.expires))}
                                     </span>
                                 </span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                <h3 className="mt-5 text-sm font-bold text-neutral-900 dark:text-neutral-100">Earned earlier</h3>
+                <p className="mt-1 mb-2 text-sm text-neutral-600 dark:text-neutral-400">
+                    The year is when I earned it. Not all of them are still in date.
+                </p>
+                <ul className="flex flex-col">
+                    {earlierCerts.map((cert) => (
+                        <li key={cert.href}>
+                            <a
+                                href={cert.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-3 px-2 py-1 -mx-2 rounded-md text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                            >
+                                <Image src={cert.image} alt="" width={40} height={40} loading="lazy" />
+                                <span className="flex-1 text-neutral-900 dark:text-neutral-100">{cert.name}</span>
+                                <span className="text-neutral-600 dark:text-neutral-400 tabular-nums">{cert.year}</span>
                             </a>
                         </li>
                     ))}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { certs, inDate } from '../../lib/certs.ts';
+import { certs, earlierCerts, inDate } from '../../lib/certs.ts';
 import { securityTxt } from '../../lib/security-txt.ts';
 import { examples, firstFrame, nextStep } from '../../lib/terminal.ts';
 
@@ -53,6 +53,16 @@ test('each certification has its picture, its own badge page and a real date', (
         assert.equal(new Date(cert.expires).toISOString().slice(0, 10), cert.expires);
     }
     assert.equal(new Set(certs.map((cert) => cert.href)).size, certs.length);
+});
+
+test('each earlier certification has its picture, its own badge page and the year', () => {
+    for (const cert of earlierCerts) {
+        assert.ok(existsSync(new URL(`../../public${cert.image}`, import.meta.url)), `${cert.image} is missing`);
+        assert.match(cert.href, /^https:\/\/www\.credly\.com\/badges\/[0-9a-f-]{36}\/public_url$/);
+        assert.ok(cert.year >= 2020 && cert.year <= 2026, `${cert.name}: ${cert.year}`);
+    }
+    const all = [...certs, ...earlierCerts].map((cert) => cert.href);
+    assert.equal(new Set(all).size, all.length);
 });
 
 test('a certification shows on its last day and not on the day after', () => {
