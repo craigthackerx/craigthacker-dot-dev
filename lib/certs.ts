@@ -12,6 +12,7 @@ export interface Cert {
 }
 
 export const credly = 'https://www.credly.com/users/craig-thacker';
+export const learn = 'https://learn.microsoft.com/en-gb/users/craig-thacker/';
 
 export const certs: Cert[] = [
     {
