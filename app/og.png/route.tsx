@@ -49,7 +49,7 @@ export async function GET() {
                         {siteConfig.title}
                     </div>
                     <div style={{ display: 'flex', fontSize: 26, color: '#a3a3a3', marginTop: 36 }}>
-                        Azure, Microsoft Defender, detections as code, Terraform, and open source at
+                        Cloud and on-prem: Python, Terraform, Microsoft Defender, a bit of AI, and open source at
                         Libre DevOps.
                     </div>
                 </div>
