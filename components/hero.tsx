@@ -18,9 +18,9 @@ export function Hero() {
                             {siteConfig.title}
                         </p>
                         <p className="text-base md:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed mb-10">
-                            I design and ship cloud platforms that engineering teams can actually rely on -
-                            secure by default, automated end to end, and built for regulated environments at scale.
-                            Azure is home territory; everything else is fair game.
+                            I lead on Microsoft Defender and cloud security engineering. I also build cloud
+                            platforms for regulated environments, because you can&apos;t secure what you
+                            don&apos;t understand. Azure is home, but I&apos;ll have a go at anything else.
                         </p>
                         <div className="flex flex-wrap gap-3">
                             <a

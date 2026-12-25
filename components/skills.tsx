@@ -143,7 +143,7 @@ export function Skills() {
         <section id="skills" className="py-16 border-t border-neutral-200 dark:border-neutral-800 -scroll-mt-4">
             <div className="max-w-4xl mx-auto px-4">
                 <FadeIn>
-                    <p className="font-mono text-green-700 dark:text-green-300 text-sm mb-2">expertise</p>
+                    <p className="font-mono text-green-700 dark:text-green-300 text-sm mb-2">skills</p>
                     <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-8">
                         What I work with
                     </h2>
