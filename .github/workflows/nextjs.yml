@@ -61,6 +61,10 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # The wording rules in AI.md: no em or en dashes, straight quotes, no attribution phrases.
+      - name: Unit tests
+        run: npm test
+
       - name: Build site
         run: npm run build
         env:
