@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    # Every morning, so a new release or module shows on the open source cards without a commit.
+    - cron: '23 5 * * *'
   workflow_dispatch:
 
 # Every job starts with read access only. The deploy job asks for what Pages needs, so a pull

@@ -1,3 +1,4 @@
+import figures from './generated/figures.json';
 import { siteConfig } from './site';
 
 export interface ProjectLink {
@@ -7,8 +8,8 @@ export interface ProjectLink {
 
 export interface Project {
     name: string;
-    // The figure shown beside the name. These are typed in by hand: update them after a
-    // release, or when the module count moves on.
+    // The figure shown beside the name. The versions and counts come from
+    // lib/generated/figures.json, which scripts/fetch-figures.mjs refreshes on every build.
     figure: string;
     summary: string;
     install?: string;
@@ -21,9 +22,8 @@ export interface Project {
 export const projects: Project[] = [
     {
         name: 'Terraform modules',
-        figure: '160+ modules',
-        summary:
-            'Public Terraform modules for Azure infrastructure, policy and Microsoft security, 115 of them for the azurerm provider.',
+        figure: `${figures.modules} modules`,
+        summary: `Public Terraform modules for Azure infrastructure, policy and Microsoft security, ${figures.azurermModules} of them for the azurerm provider.`,
         links: [
             { href: siteConfig.terraform, label: 'Terraform Registry' },
             { href: siteConfig.libredevopsGithub, label: 'GitHub' },
@@ -31,7 +31,7 @@ export const projects: Project[] = [
     },
     {
         name: 'ldo',
-        figure: '0.18.0 on PyPI',
+        figure: `${figures.ldo} on PyPI`,
         summary:
             'A fast CLI and Python library for Entra ID, Defender XDR, Sentinel, Intune, Azure and PIM. It signs in as you, and reads unless given --write.',
         install: 'pip install libre-devops-helpers',
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     },
     {
         name: 'LibreDevOpsHelpers',
-        figure: '3.6.0 on the PowerShell Gallery',
+        figure: `${figures.helpers} on the PowerShell Gallery`,
         summary:
             'PowerShell helpers for Azure, Terraform, Microsoft Graph and DevOps tooling, published as one Ldo-prefixed module.',
         install: 'Install-Module LibreDevOpsHelpers',
@@ -58,8 +58,7 @@ export const projects: Project[] = [
     {
         name: 'Standards and cheat sheets',
         figure: 'libredevops.org',
-        summary:
-            'The Azure naming convention, coding standards for Terraform, Python, PowerShell and Bash, and 26 cheat sheets from KQL and Defender XDR to Git.',
+        summary: `The Azure naming convention, coding standards for Terraform, Python, PowerShell and Bash, and ${figures.cheatsheets} cheat sheets from KQL and Defender XDR to Git.`,
         links: [
             {
                 href: `${siteConfig.libredevops}/docs/documents/azure-naming-convention/`,
