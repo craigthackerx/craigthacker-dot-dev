@@ -1,8 +1,58 @@
 import Image from 'next/image';
 import { X } from 'lucide-react';
-import { certs, credly, earlierCerts, inDate, learn } from '@/lib/certs';
+import type { ReactNode } from 'react';
+import { appliedSkills, certs, credly, expiredCerts, inDate, learn, levels } from '@/lib/certs';
+import type { Earned } from '@/lib/certs';
 
 const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+    return (
+        <>
+            <h3 className="mt-5 mb-1 text-sm font-bold text-neutral-900 dark:text-neutral-100">{title}</h3>
+            <ul className="flex flex-col">{children}</ul>
+        </>
+    );
+}
+
+interface RowProps {
+    href: string;
+    image?: string;
+    name: string;
+    // The small line under the name
+    children: ReactNode;
+}
+
+function Row({ href, image, name, children }: RowProps) {
+    return (
+        <li>
+            <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 px-2 py-1.5 -mx-2 rounded-md text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+            >
+                {image && <Image src={image} alt="" width={48} height={48} loading="lazy" />}
+                <span className="flex-1">
+                    <span className="block text-neutral-900 dark:text-neutral-100">{name}</span>
+                    <span className="block text-neutral-600 dark:text-neutral-400">{children}</span>
+                </span>
+            </a>
+        </li>
+    );
+}
+
+function EarnedList({ title, list }: { title: string; list: Earned[] }) {
+    return (
+        <Section title={title}>
+            {list.map((item) => (
+                <Row key={item.name} href={item.href} image={item.image} name={item.name}>
+                    Earned in {item.year}
+                </Row>
+            ))}
+        </Section>
+    );
+}
 
 // A button and the panel it opens. The browser's own popover does the work: Escape or a click
 // outside closes it, there is no script, and the pictures load only once it is open.
@@ -43,55 +93,14 @@ export function Certs() {
                     Experience beats certs, but certs beat guessing. And university? &quot;Education&apos;s
                     purpose is to replace an empty mind with an open one&quot;, a line credited to Malcolm Forbes.
                 </p>
-                <ul className="flex flex-col gap-1">
-                    {current.map((cert) => (
-                        <li key={cert.href}>
-                            <a
-                                href={cert.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-4 p-2 -mx-2 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-                            >
-                                <Image src={cert.image} alt="" width={72} height={72} loading="lazy" />
-                                <span className="text-sm">
-                                    <span className="block font-medium text-neutral-900 dark:text-neutral-100">{cert.name}</span>
-                                    <span className="block text-neutral-600 dark:text-neutral-400">{cert.issuer}</span>
-                                    <span className="block text-neutral-600 dark:text-neutral-400">
-                                        Valid to {day.format(new Date(cert.expires))}
-                                    </span>
-                                </span>
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-                <h3 className="mt-5 text-sm font-bold text-neutral-900 dark:text-neutral-100">Earned earlier</h3>
-                <p className="mt-1 mb-2 text-sm text-neutral-600 dark:text-neutral-400">
-                    The year is when I earned it. Not all of them are still in date.
-                </p>
-                <ul className="flex flex-col">
-                    {earlierCerts.map((cert) => (
-                        <li key={cert.href}>
-                            <a
-                                href={cert.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-3 px-2 py-1 -mx-2 rounded-md text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-                            >
-                                <Image src={cert.image} alt="" width={40} height={40} loading="lazy" />
-                                <span className="flex-1 text-neutral-900 dark:text-neutral-100">{cert.name}</span>
-                                <span className="text-neutral-600 dark:text-neutral-400 tabular-nums">{cert.year}</span>
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-                <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                     <a
                         href={credly}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-green-700 dark:text-green-300 hover:underline font-medium"
                     >
-                        All badges on Credly
+                        Older badges on Credly
                     </a>
                     <a
                         href={learn}
@@ -102,6 +111,23 @@ export function Certs() {
                         Training on Microsoft Learn
                     </a>
                 </p>
+                {Object.entries(levels).map(([level, title]) => {
+                    const list = current.filter((cert) => cert.level === level);
+                    return (
+                        list.length > 0 && (
+                            <Section key={level} title={title}>
+                                {list.map((cert) => (
+                                    <Row key={cert.name} href={cert.href} image={cert.image} name={cert.name}>
+                                        {cert.issuer}
+                                        {cert.expires && `, valid to ${day.format(new Date(cert.expires))}`}
+                                    </Row>
+                                ))}
+                            </Section>
+                        )
+                    );
+                })}
+                <EarnedList title="Since expired" list={expiredCerts} />
+                <EarnedList title="Microsoft Applied Skills" list={appliedSkills} />
             </div>
         </>
     );

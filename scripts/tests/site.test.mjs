@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { certs, earlierCerts, inDate } from '../../lib/certs.ts';
+import { appliedSkills, certs, expiredCerts, inDate } from '../../lib/certs.ts';
 import { securityTxt } from '../../lib/security-txt.ts';
 import { examples, firstFrame, nextStep } from '../../lib/terminal.ts';
 
@@ -46,23 +46,16 @@ test('security.txt has what RFC 9116 requires, and is valid for less than a year
     assert.ok(text.endsWith('\n'));
 });
 
-test('each certification has its picture, its own badge page and a real date', () => {
-    for (const cert of certs) {
-        assert.ok(existsSync(new URL(`../../public${cert.image}`, import.meta.url)), `${cert.image} is missing`);
-        assert.match(cert.href, /^https:\/\/(www\.credly\.com|learn\.microsoft\.com)\/.+/);
-        assert.equal(new Date(cert.expires).toISOString().slice(0, 10), cert.expires);
+test('each certification has its picture, a page of its own and a real date', () => {
+    for (const cert of [...certs, ...appliedSkills, ...expiredCerts]) {
+        if (cert.image) assert.ok(existsSync(new URL(`../../public${cert.image}`, import.meta.url)), `${cert.image} is missing`);
+        assert.match(cert.href, /^https:\/\/(www\.credly\.com\/badges|learn\.microsoft\.com\/en-gb)\/.+/);
+        if (cert.expires) assert.equal(new Date(cert.expires).toISOString().slice(0, 10), cert.expires);
+        if (cert.year) assert.ok(cert.year >= 2020 && cert.year <= 2026, `${cert.name}: ${cert.year}`);
     }
-    assert.equal(new Set(certs.map((cert) => cert.href)).size, certs.length);
-});
-
-test('each earlier certification has its picture, its own badge page and the year', () => {
-    for (const cert of earlierCerts) {
-        assert.ok(existsSync(new URL(`../../public${cert.image}`, import.meta.url)), `${cert.image} is missing`);
-        assert.match(cert.href, /^https:\/\/www\.credly\.com\/badges\/[0-9a-f-]{36}\/public_url$/);
-        assert.ok(cert.year >= 2020 && cert.year <= 2026, `${cert.name}: ${cert.year}`);
-    }
-    const all = [...certs, ...earlierCerts].map((cert) => cert.href);
-    assert.equal(new Set(all).size, all.length);
+    const all = [...certs, ...appliedSkills, ...expiredCerts];
+    assert.equal(new Set(all.map((cert) => cert.href)).size, all.length);
+    assert.equal(new Set(all.map((cert) => cert.name)).size, all.length);
 });
 
 test('a certification shows on its last day and not on the day after', () => {
@@ -70,4 +63,5 @@ test('a certification shows on its last day and not on the day after', () => {
     const one = [{ ...cert, expires: '2028-08-02' }];
     assert.equal(inDate(one, '2028-08-02').length, 1);
     assert.equal(inDate(one, '2028-08-03').length, 0);
+    assert.equal(inDate([{ ...cert, expires: undefined }], '2099-01-01').length, 1, 'one that never runs out stays');
 });
