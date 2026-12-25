@@ -72,10 +72,16 @@ interface SkillGroup {
 
 const skills: SkillGroup[] = [
     {
-        category: 'Cloud',
+        category: 'Languages',
+        icon: Code2,
+        tone: tones.emerald,
+        items: ['Python', 'PowerShell', 'Bash', 'Go', 'C#', 'TypeScript', 'KQL'],
+    },
+    {
+        category: 'Cloud & On-prem',
         icon: Cloud,
         tone: tones.sky,
-        items: ['Microsoft Azure', 'AWS', 'Hybrid / Multi-cloud'],
+        items: ['Microsoft Azure', 'AWS', 'On-prem', 'Hybrid / Multi-cloud'],
     },
     {
         category: 'Infrastructure as Code',
@@ -100,12 +106,6 @@ const skills: SkillGroup[] = [
         ],
     },
     {
-        category: 'Languages',
-        icon: Code2,
-        tone: tones.emerald,
-        items: ['Python', 'PowerShell', 'Bash', 'KQL', 'Go', 'TypeScript', 'C#'],
-    },
-    {
         category: 'Containers & Orchestration',
         icon: Box,
         tone: tones.blue,
@@ -125,10 +125,10 @@ const skills: SkillGroup[] = [
         ],
     },
     {
-        category: 'Data & MLOps',
+        category: 'Data & AI',
         icon: Database,
         tone: tones.amber,
-        items: ['Databricks', 'Data Platform Engineering', 'MLOps'],
+        items: ['Copilot Agents', 'Databricks', 'Data Platform Engineering', 'MLOps'],
     },
     {
         category: 'Observability',

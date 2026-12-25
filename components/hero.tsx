@@ -18,9 +18,10 @@ export function Hero() {
                             {siteConfig.title}
                         </p>
                         <p className="text-base md:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed mb-10">
-                            I lead on Microsoft Defender and cloud security engineering. I also build cloud
-                            platforms for regulated environments, because you can&apos;t secure what you
-                            don&apos;t understand. Azure is home, but I&apos;ll have a go at anything else.
+                            I do DevSecOps, on-prem as well as in the cloud, with a bit of AI in there too. I
+                            write real code, not just queries, and I build platforms for regulated
+                            environments, because you can&apos;t secure what you don&apos;t understand. Azure is
+                            home, but I&apos;ll have a go at anything else.
                         </p>
                         <div className="flex flex-wrap gap-3">
                             <a

@@ -1,8 +1,8 @@
 export const siteConfig = {
     name: 'Craig Thacker',
-    title: 'Lead Cloud Security Engineer',
+    title: 'Lead DevSecOps Engineer',
     description:
-        'Security and platform engineering on Azure: Microsoft Defender, detections as code, Terraform, and the open-source modules and tools I publish as Libre DevOps.',
+        'DevSecOps in the cloud and on-prem: Python, PowerShell, Terraform, Microsoft Defender, a bit of AI, and the open-source tools I publish as Libre DevOps.',
     // The site is served from www; the bare domain redirects to it.
     url: 'https://www.craigthacker.dev',
     github: 'https://github.com/craigthackerx',
