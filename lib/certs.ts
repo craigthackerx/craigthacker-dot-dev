@@ -35,6 +35,14 @@ export const learn = 'https://learn.microsoft.com/en-gb/users/craig-thacker/';
 // Hardest first within each level
 export const certs: Cert[] = [
     {
+        name: 'Terraform Authoring and Operations Advanced',
+        level: 'expert',
+        issuer: 'HashiCorp',
+        image: '/certs/terraform-advanced.webp',
+        href: 'https://www.credly.com/badges/e35683e1-e688-48b8-b7e2-63476c14bb25/public_url',
+        expires: '2028-08-02',
+    },
+    {
         name: 'Cybersecurity Architect Expert',
         level: 'expert',
         issuer: 'Microsoft',
@@ -57,14 +65,6 @@ export const certs: Cert[] = [
         image: '/certs/microsoft-expert.webp',
         href: 'https://learn.microsoft.com/en-gb/credentials/certifications/devops-engineer/',
         expires: '2027-09-02',
-    },
-    {
-        name: 'Terraform Authoring and Operations Advanced',
-        level: 'expert',
-        issuer: 'HashiCorp',
-        image: '/certs/terraform-advanced.webp',
-        href: 'https://www.credly.com/badges/e35683e1-e688-48b8-b7e2-63476c14bb25/public_url',
-        expires: '2028-08-02',
     },
     {
         name: 'Agentic AI Business Solutions Architect Expert',
