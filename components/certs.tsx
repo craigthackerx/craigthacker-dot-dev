@@ -54,7 +54,7 @@ function EarnedList({ title, list }: { title: string; list: Earned[] }) {
     );
 }
 
-// A button and the panel it opens. The browser's own popover does the work: Escape or a click
+// A text link and the panel it opens. The browser's own popover does the work: Escape or a click
 // outside closes it, there is no script, and the pictures load only once it is open.
 export function Certs() {
     const current = inDate(certs, new Date().toISOString().slice(0, 10));
@@ -64,16 +64,16 @@ export function Certs() {
             <button
                 type="button"
                 popoverTarget="certs"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 text-sm font-medium cursor-pointer hover:border-green-700 hover:text-green-700 dark:hover:border-green-300 dark:hover:text-green-300 transition-colors print:hidden"
+                className="py-1 cursor-pointer text-green-700 dark:text-green-300 hover:underline font-medium"
             >
-                Certs
+                See my certs
             </button>
             <div
                 id="certs"
                 popover="auto"
                 role="dialog"
                 aria-labelledby="certs-title"
-                className="m-auto w-[min(28rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 backdrop:bg-black/50"
+                className="m-auto w-[min(28rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 font-sans backdrop:bg-black/50"
             >
                 <div className="sticky -top-5 -mx-5 -mt-5 px-5 pt-5 pb-3 flex items-center justify-between gap-4 bg-white dark:bg-neutral-900">
                     <h2 id="certs-title" className="text-lg font-bold text-neutral-900 dark:text-neutral-100">
@@ -90,8 +90,8 @@ export function Certs() {
                     </button>
                 </div>
                 <p className="mb-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-                    Experience beats certs, but certs beat guessing. And university? &quot;Education&apos;s
-                    purpose is to replace an empty mind with an open one&quot;, a line credited to Malcolm Forbes.
+                    As for university: &quot;Education&apos;s purpose is to replace an empty mind with an open
+                    one&quot;, a line credited to Malcolm Forbes.
                 </p>
                 <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                     <a

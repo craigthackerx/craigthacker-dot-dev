@@ -1,4 +1,4 @@
-// The certifications in the panel that the "Certs" button opens. The names and dates come from
+// The certifications in the panel that "See my certs" opens. The names and dates come from
 // Craig's Microsoft Learn transcript and Credly. Microsoft keeps renewals on Learn only, so the
 // dates Credly has for its certifications are out of date.
 
