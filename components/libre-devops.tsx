@@ -24,8 +24,9 @@ export function LibreDevOps() {
                         >
                             Libre DevOps
                         </a>{' '}
-                        is where I publish the modules, tools and standards that deserve to live beyond a single
-                        project. Everything is MIT licensed, and built to be used rather than admired.
+                        is where I publish the modules, tools and standards that are useful on more than one
+                        project. Everything is MIT licensed: fork it, copy and paste it, tweak it and sell it for
+                        millions, completely up to you!
                     </p>
                 </FadeIn>
 

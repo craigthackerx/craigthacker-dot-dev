@@ -24,8 +24,7 @@ export default function NotFound() {
                     <p className="text-neutral-400 text-xs mt-1">cat: this-page: No such file or directory</p>
                 </div>
                 <p className="text-neutral-600 dark:text-neutral-400 mb-8 max-w-xl">
-                    The page you were after has moved or never existed. Everything on this site is one
-                    click from the home page.
+                    Whoops, this page doesn&apos;t exist. Move along.
                 </p>
                 <div className="flex flex-wrap gap-3">
                     <Link
